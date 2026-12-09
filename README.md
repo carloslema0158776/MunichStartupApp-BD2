@@ -12,7 +12,7 @@ MunichStartupApp integra información sobre startups, inversores, instituciones,
 - **Pentaho Data Integration (Spoon)** — transformaciones ETL para cargar y relacionar dimensiones y hechos.
 - **Java Swing + JDBC** — interfaz gráfica y consultas a PostgreSQL.
 - **Apache PDFBox** — exportación de reportes a PDF.
-- **Apache NetBeans / Ant** — proyecto de aplicación de escritorio.
+- **Maven** — compilación y gestión de dependencias de la aplicación de escritorio.
 
 ## Arquitectura
 
@@ -34,35 +34,33 @@ Las transformaciones ETL emplean, entre otras técnicas, `STRING_AGG` para conso
 - Filtros por ubicación, estado de startup, tipo de institución, inversor, año y mes.
 - Exportación de reportes en PDF.
 
-## Estructura prevista
+## Estructura
 
 ```text
-MunichStartupApp/
-├── src/                   # Código fuente Java Swing
-├── nbproject/             # Configuración de NetBeans
-├── build.xml              # Compilación Ant
-sql/
-├── startup_oltp.sql       # Modelo operacional
-├── startup_dw.sql         # Esquema dimensional
-└── startup_dw_consultas.sql
-etl/
-├── proyecto_final_spoon.ktr
-└── hecho_inversion_proyecto_final.ktr
+├── src/munichstartupapp/  # Código fuente Java Swing
+├── pom.xml                # Compilación Maven
+├── sql/
+│   ├── startup_oltp.sql   # Modelo operacional
+│   ├── startup_dw.sql     # Esquema dimensional
+│   └── startup_dw_consultas.sql
+└── etl/
+    ├── proyecto_final_spoon.ktr
+    └── hecho_inversion_proyecto_final.ktr
 ```
 
 ## Ejecución local
 
-1. Instalar **PostgreSQL**, un **JDK compatible**, **NetBeans** y **Pentaho Data Integration**.
-2. Crear la base de datos local `Startup_DW` y ejecutar el esquema OLTP y el dimensional.
-3. Cargar datos de prueba autorizados en OLTP y ejecutar las transformaciones ETL configurando las conexiones locales.
-4. Configurar el acceso JDBC mediante `MUNICH_DB_URL`, `MUNICH_DB_USER` y `MUNICH_DB_PASSWORD`.
-5. Abrir el proyecto Java en NetBeans y ejecutar `munichstartupapp.MunichStartupApp`.
+1. Instalar PostgreSQL, JDK 17 o posterior y Maven. Las transformaciones requieren Pentaho Data Integration (Spoon).
+2. Ejecutar [`sql/startup_oltp.sql`](sql/startup_oltp.sql) en la base operacional y [`sql/startup_dw.sql`](sql/startup_dw.sql) en la base del almacén de datos.
+3. Cargar datos de prueba en OLTP. En Spoon, configurar las variables `MUNICH_OLTP_DB_HOST`, `MUNICH_OLTP_DB_PORT`, `MUNICH_OLTP_DB_NAME`, `MUNICH_OLTP_DB_USER` y `MUNICH_OLTP_DB_PASSWORD` para el origen y sus equivalentes `MUNICH_DW_DB_*` para el destino. Ejecutar primero `proyecto_final_spoon.ktr` para cargar dimensiones y después `hecho_inversion_proyecto_final.ktr` para cargar las inversiones.
+4. Definir `MUNICH_DB_PASSWORD` para Java. Si corresponde, definir `MUNICH_DB_URL` y `MUNICH_DB_USER`. Por defecto la app usa `jdbc:postgresql://localhost:5432/Startup_DW` y el usuario `postgres`.
+5. Desde la raíz del repositorio, ejecutar `mvn compile exec:java`.
 
 > **Nota:** Los scripts de creación y las transformaciones forman parte de una entrega académica. Su ejecución integral depende de disponer de datos de prueba compatibles y configurar las conexiones locales. No se ha realizado una prueba de ejecución de extremo a extremo aquí.
 
 ## Seguridad y publicación
 
-Se han detectado credenciales incrustadas en la configuración original; deben sustituirse por configuración local antes de publicar el código. No se deben subir contraseñas, rutas privadas ni bases pobladas que contengan datos personales. Este README describe el contenido original proporcionado; la presencia de cada archivo en el repositorio debe verificarse en el listado publicado.
+Las conexiones Java y Pentaho se configuran mediante variables de entorno. El script con los registros originales de población se conserva en la entrega local por contener nombres y datos de contacto.
 
 
 ## Captura de ejecución
