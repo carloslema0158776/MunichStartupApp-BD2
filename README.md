@@ -63,3 +63,10 @@ etl/
 ## Seguridad y publicación
 
 Se han detectado credenciales incrustadas en la configuración original; deben sustituirse por configuración local antes de publicar el código. No se deben subir contraseñas, rutas privadas ni bases pobladas que contengan datos personales. Este README describe el contenido original proporcionado; la presencia de cada archivo en el repositorio debe verificarse en el listado publicado.
+
+
+## Captura de ejecución
+
+Dashboard Swing ejecutado desde una copia local del proyecto. Para la demostración, se cargaron directamente en un almacén PostgreSQL temporal cinco inversiones sintéticas por un total de 245.000. La prueba cubrió el dashboard y su conexión a PostgreSQL. La ejecución de las transformaciones de Pentaho queda pendiente.
+
+![Dashboard de Munich Startup con inversiones sintéticas](screenshots/dashboard-inversiones.jpg)
