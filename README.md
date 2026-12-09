@@ -68,3 +68,11 @@ Las conexiones Java y Pentaho se configuran mediante variables de entorno. El sc
 Dashboard Swing ejecutado desde una copia local del proyecto. Para la demostración, se cargaron directamente en un almacén PostgreSQL temporal cinco inversiones sintéticas por un total de 245.000. La prueba cubrió el dashboard y su conexión a PostgreSQL. La ejecución de las transformaciones de Pentaho queda pendiente.
 
 ![Dashboard de Munich Startup con inversiones sintéticas](screenshots/dashboard-inversiones.jpg)
+
+
+### Vistas adicionales
+
+- [Reporte por startup](screenshots/reporte-startup.png)
+- [Reporte por institución](screenshots/reporte-institucion.png)
+- [Reporte por inversor](screenshots/reporte-inversor.png)
+- [Reporte por tiempo](screenshots/reporte-tiempo.png)
